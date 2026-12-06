@@ -10,9 +10,7 @@ const generateToken = (userId) => {
 
 exports.register = async (req, res) => {
     try {
-        console.log(req.body);
         const { firstName, lastName, email, phoneNo, aadhaarNo, gender, dateOfBirth, upiId, state, city, password } = req.body;
-        console.log('Original password:', password); // original pass logging
         
        
         const existingUser = await User.findOne({ email });
@@ -39,8 +37,6 @@ exports.register = async (req, res) => {
         }
         // Save the user without generating a token
         await user.save();
-        console.log('Hashed password:', user.password); // hashed pass logging
-        console.log('User created successfully:', user);
 
         // Return success message without token
         res.status(201).json({
