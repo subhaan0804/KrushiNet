@@ -9,15 +9,14 @@ const marketAnalysisController = {
         try {
             console.log("complete analysis is called.")
             const { commodity, location } = req.params;
-            const { days } = req.query;
-            
+            const limit = parseInt(req.params.limit, 10) || 10;
+
             const intelligence = new MarketIntelligence(MarketData);
 
-            const [trends, anomalies, prediction, health] = await Promise.all([
-                intelligence.analyzePriceTrends(commodity, location, days),
-                intelligence.detectPriceAnomalies(commodity, location),
-                intelligence.predictNextDayPrice(commodity, location),
-                intelligence.calculateMarketHealth(commodity, location)
+            const [trends, anomalies, prediction] = await Promise.all([
+                intelligence.analyzePriceTrends(commodity, location, limit),
+                intelligence.detectPriceAnomalies(commodity, location, undefined, limit),
+                intelligence.predictNextDayPrice(commodity, location, limit)
             ]);
 
             res.json({
@@ -28,8 +27,7 @@ const marketAnalysisController = {
                     analysis: {
                         trends,
                         anomalies,
-                        prediction,
-                        health
+                        prediction
                     }
                 }
             });
@@ -94,22 +92,7 @@ const marketAnalysisController = {
             res.status(500).json({ success: false, error: error.message });
         }
     },
-    
-    getMarketHealth: async (req, res) => {
-        try {
-            const { commodity, location } = req.params;
 
-            // debugging 
-            // const data = await MarketData.find({commodity, location, days: 30});
-            // console.log(data)
-
-            const intelligence = new MarketIntelligence(MarketData);
-            const health = await intelligence.calculateMarketHealth(commodity, location, limit);
-            res.json({ success: true, data: health });
-        } catch (error) {
-            res.status(500).json({ success: false, error: error.message });
-        }
-    },
 
     validateInputs: (req, res, next) => {
         const { commodity, location, limit } = req.params;

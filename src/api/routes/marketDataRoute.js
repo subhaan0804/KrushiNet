@@ -18,6 +18,5 @@ router.get('/analysis/:commodity/:location/:limit', marketAnalysisController.get
 router.get('/trends/:commodity/:location/:limit', marketAnalysisController.getPriceTrends);
 router.get('/anomalies/:commodity/:location/:limit', marketAnalysisController.getAnomalies);
 router.get('/prediction/:commodity/:location/:limit', marketAnalysisController.getPricePrediction);
-// router.get('/health/:commodity/:location/:limit', marketAnalysisController.getMarketHealth);
 
 module.exports = router;
