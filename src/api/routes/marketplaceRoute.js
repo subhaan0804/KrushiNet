@@ -4,7 +4,6 @@ const { auth } = require('../middleware/authMiddleware');
 const marketplaceController = require('../controllers/marketplaceController');
 const reviewController = require('../controllers/reviewController');
 const favouriteController = require('../controllers/favouriteController');
-const searchController = require('../controllers/searchController');
 
 // Used to create listing
 router.get('/list', auth, (req, res) => {
